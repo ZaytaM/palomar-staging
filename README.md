@@ -25,6 +25,12 @@ lake exe cache get
 lake build
 ```
 
+To check the three theorems against `Challenge.lean` with Comparator (Linux, needs `bwrap`):
+
+```sh
+lake comparator --config comparator.json
+```
+
 ## Provenance
 
 This repository is the symmetric development (`SharpSymmetricLSI`) of the authors' sharp
