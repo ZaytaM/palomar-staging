@@ -1,0 +1,134 @@
+# Palomar / formalization.yaml v0.4 metadata.
+# Lines marked TODO(authors) are facts only the authors can state; they must be
+# resolved before submission.
+version: "v0.4"
+
+project:
+  name: "Sharp symmetric logarithmic Sobolev limit for mean-field Gibbs measures on the torus"
+  description: >
+    Lean 4 formalization of the sharp large-N limit of the symmetric logarithmic Sobolev
+    constant of mean-field Gibbs measures on the flat torus. For a continuous confining
+    potential V and a continuous symmetric interaction W vanishing on the diagonal, both
+    semiconvex in the distributional sense, let P_N be the N-particle Gibbs measure with
+    Hamiltonian sum_i V(x_i) + (1/(2N)) sum_{i,j} W(x_i,x_j) on (T^d)^N, and let r_N^sym be
+    the optimal constant in the logarithmic Sobolev inequality for P_N restricted to
+    symmetric functions. The formalization proves that r_N^sym converges, as N tends to
+    infinity, to the mean-field Polyak-Lojasiewicz constant r_* = inf D(rho)/(2 G(rho)),
+    where G is the mean-field free-energy gap and D its dissipation. When r_* > 0 it also
+    proves that the free energy has a unique minimizer with strictly positive Lipschitz
+    density and strictly positive second variation, and that for every 0 < r < r_* the
+    symmetric logarithmic Sobolev inequality with constant 2/r holds for all sufficiently
+    large N.
+  authors:
+    - "Matias G. Delgadino"
+    - "Rishabh Gvalani"
+    - "Matthew Rosenzweig"
+  license: "Apache-2.0"   # TODO(authors): confirm the licence choice for this repository.
+  responsible_maintainers:
+    - "Matias G. Delgadino"
+    - "Rishabh Gvalani"
+    - "Matthew Rosenzweig"
+
+classification:
+  arxiv:
+    - "math.PR"
+    - "math.AP"
+  msc2020:
+    - "60K35"
+    - "82C22"
+    - "39B62"
+
+sources:
+  - title: "Working manuscript on sharp mean-field logarithmic Sobolev rates (in revision, not yet public)"   # TODO(authors): exact title and a stable reference once available.
+    authors:
+      - "Matias G. Delgadino"
+      - "Rishabh Gvalani"
+      - "Matthew Rosenzweig"
+    type: "original-proof"
+    relationship: "other"
+    note: >
+      The result and its proof are due to the authors. The Lean development follows the
+      authors' working manuscript; equation and statement numbers in the Lean documentation
+      (Theorem 1.1, (1.2), (1.5)-(1.10), Propositions 2.1-2.3, ...) refer to it.
+  - title: "lean-stat-learning-theory"
+    authors:
+      - "Yuanhe Zhang"
+      - "Jason D. Lee"
+      - "Fanghui Liu"
+    type: "other"
+    location: "https://github.com/YuanheZ/lean-stat-learning-theory/tree/d0f506f0a695018265dccb33bcb05e2f5ca1c876"
+    relationship: "background"
+    license: "Apache-2.0"
+    note: >
+      Ten modules (one-dimensional Gaussian logarithmic Sobolev inequality via the Bernoulli
+      LSI and the central limit theorem, and the Efron-Stein inequality) are vendored under
+      SharpSymmetricLSI/Vendor/SLT; see the NOTICE file there.
+  - title: "Tau Ceti"
+    type: "other"
+    location: "https://github.com/TauCetiProject/TauCeti/tree/b6d1ecaf5bf5781b2852ea17e3e2b00f4416afae"
+    relationship: "background"
+    license: "Apache-2.0"
+    note: >
+      The transitive import closure of three singular-homology modules is vendored under
+      SharpSymmetricLSI/Vendor/TauCeti with imports renamed; see the NOTICE file there. The
+      Challenge module does not import it.
+
+related_formalizations: []
+
+status:
+  scope: >
+    The compared declarations are the three parts of Theorem 1.1: the limit (1.9), the
+    equilibrium assertions when r_* > 0, and the finite-N inequality (1.10). The repository
+    also contains the remaining statements of the symmetric development (Statements/R02-R43),
+    which are built but not compared. Not included: the unrestricted (non-symmetric) LSI
+    development, the later repair campaign, and the singular-interaction counterexamples of
+    the parent project.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+  main_results:
+    - "SharpLSI.sharp_symmetric_lsi_limit"
+    - "SharpLSI.equilibrium_of_rStar_pos"
+    - "SharpLSI.sharp_symmetric_lsi_finiteN"
+
+automation:
+  methods:
+    - method: "agent"   # TODO(authors): confirm, and name the models and framework used.
+  notes: >
+    TODO(authors): describe the role of AI systems in producing the Lean proofs and the role
+    of the human authors. The conversion of the source files to Lean's module system and the
+    Challenge/Solution packaging for this repository were done with an AI coding agent.
+
+fidelity:
+  divergences: >
+    The hypotheses (1.2) are encoded with V and W continuous, and the distributional Hessian
+    lower bounds are tested on the periodic lift against smooth compactly supported
+    nonnegative test functions. Weak gradients are defined by integration by parts on the
+    periodic lift, with a chosen representative. Entropy, dissipation and the rates are
+    extended-nonnegative-real valued with the conventions stated in the Challenge module.
+    Symmetry is pointwise permutation invariance of the chosen representative. The Lean
+    sources were converted mechanically to Lean's module system for this repository; the
+    earlier Comparator and Nanoda acceptance (run sym-main-2, 9 October 2026) was of the
+    pre-conversion sources at the same Lean and Mathlib revisions.
+
+review:
+  status: "TODO(authors): state who has reviewed the Lean statements against the manuscript."
+  notes: >
+    Author acceptance and manuscript fidelity are separate from successful Lean checking.
+    The manuscript is being revised by the authors.
+
+alignment:
+  namespace: "SharpLSI"
+  statements:
+    - source: "Theorem 1.1, (1.9)"
+      lean: "SharpLSI.sharp_symmetric_lsi_limit"
+      module: "SharpSymmetricLSI.Statements.R01_Theorem_1_1"
+      status: "proved"
+    - source: "Theorem 1.1, equilibrium assertions"
+      lean: "SharpLSI.equilibrium_of_rStar_pos"
+      module: "SharpSymmetricLSI.Statements.R01_Theorem_1_1"
+      status: "proved"
+    - source: "Theorem 1.1, (1.10)"
+      lean: "SharpLSI.sharp_symmetric_lsi_finiteN"
+      module: "SharpSymmetricLSI.Statements.R01_Theorem_1_1"
+      status: "proved"

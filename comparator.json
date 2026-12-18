@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SharpLSI.sharp_symmetric_lsi_limit",
+    "SharpLSI.equilibrium_of_rStar_pos",
+    "SharpLSI.sharp_symmetric_lsi_finiteN"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
