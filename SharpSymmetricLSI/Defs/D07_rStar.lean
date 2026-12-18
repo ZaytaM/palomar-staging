@@ -1,5 +1,6 @@
 module
 
+public import SharpSymmetricLSI.StatementDefs
 public import SharpSymmetricLSI.Defs.D06_Dissipation
 public import SharpSymmetricLSI.Paper.AdmFinite
 public import SharpSymmetricLSI.Paper.AdmNonempty
@@ -21,15 +22,6 @@ open scoped ENNReal
 namespace SharpLSI
 
 variable {d : ℕ}
-
-/-- The admissible densities of (1.7). -/
-def Admissible (V : Torus d → ℝ) (W : Torus d → Torus d → ℝ) (ρ : Torus d → ℝ) : Prop :=
-  (∀ x, 0 ≤ ρ x) ∧ ∫ x, ρ x ∂haar d = 1 ∧ MemH1 (haar d) (fun x => Real.sqrt (ρ x)) ∧
-    0 < gap V W (densMeasure ρ)
-
-/-- `r_*` (manuscript (1.7)). -/
-noncomputable def rStar (V : Torus d → ℝ) (W : Torus d → Torus d → ℝ) : ℝ≥0∞ :=
-  ⨅ ρ ∈ {ρ | Admissible V W ρ}, dissipation V W ρ / (2 * (gap V W (densMeasure ρ)).toENNReal)
 
 /-- Sanity lemma for D7: under (1.2) and `d ≥ 1` the admissible set of (1.7) is nonempty. -/
 theorem admissible_nonempty {V : Torus d → ℝ} {W : Torus d → Torus d → ℝ} {KV KW : ℝ}

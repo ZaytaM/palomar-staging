@@ -42,8 +42,8 @@ Conventions a reader should check.
 * Symmetry of `f` is pointwise invariance under permutations of the particles.
 * `ℰ_N` uses the full product gradient with no factor `1/N`.
 
-Every definition below is copied verbatim from the proof development, where it lives under
-`SharpSymmetricLSI/Infra`, `SharpSymmetricLSI/Defs` and `SharpSymmetricLSI/Statements`.
+Every definition below is identical to the one used by the proof development, where they are
+collected in `SharpSymmetricLSI/StatementDefs.lean`.
 -/
 
 set_option autoImplicit false

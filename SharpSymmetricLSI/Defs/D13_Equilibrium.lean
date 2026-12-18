@@ -1,5 +1,6 @@
 module
 
+public import SharpSymmetricLSI.StatementDefs
 public import SharpSymmetricLSI.Defs.D06_Dissipation
 
 @[expose] public section
@@ -22,20 +23,6 @@ open MeasureTheory
 namespace SharpLSI
 
 variable {d : ℕ}
-
-/-- `h ∈ L²_0(μ)`. -/
-def MemL20 (μ : Measure (Torus d)) (h : Torus d → ℝ) : Prop :=
-  MemLp h 2 μ ∧ ∫ x, h x ∂μ = 0
-
-/-- `T h = P_{μ,0}[W*(μh)]` (manuscript (2.1)). -/
-noncomputable def Top (W : Torus d → Torus d → ℝ) (μ : Measure (Torus d)) (h : Torus d → ℝ)
-    (x : Torus d) : ℝ :=
-  (∫ y, W x y * h y ∂μ) - ∫ x', (∫ y, W x' y * h y ∂μ) ∂μ
-
-/-- The quadratic form `⟨h, (I+T)h⟩_{L²(μ)}` of the second variation (manuscript (2.1)). -/
-noncomputable def secondVar (W : Torus d → Torus d → ℝ) (μ : Measure (Torus d))
-    (h : Torus d → ℝ) : ℝ :=
-  ∫ x, h x * (h x + Top W μ h x) ∂μ
 
 /-- The centered kernel `K` (manuscript (4.14)). -/
 noncomputable def centeredKernel (W : Torus d → Torus d → ℝ) (μ : Measure (Torus d))

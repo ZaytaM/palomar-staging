@@ -1,5 +1,6 @@
 module
 
+public import SharpSymmetricLSI.StatementDefs
 public import SharpSymmetricLSI.Infra.Torus
 public import SharpSymmetricLSI.Infra.TorusLift
 
@@ -29,24 +30,6 @@ namespace SharpLSI
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- `g` is a weak gradient of `f` on the torus `𝕋^ι` (tested on the periodic lift). -/
-structure IsWeakGrad (f : UnitAddTorus ι → ℝ) (g : UnitAddTorus ι → ι → ℝ) : Prop where
-  locInt : LocallyIntegrable (f ∘ liftT)
-  locInt_grad : ∀ k, LocallyIntegrable (fun x => g (liftT x) k)
-  ibp : ∀ φ : (ι → ℝ) → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ → ∀ k : ι,
-    ∫ x, f (liftT x) * fderiv ℝ φ x (Pi.single k 1) = -∫ x, g (liftT x) k * φ x
-
-/-- `f` has a weak gradient. -/
-def HasWeakGrad (f : UnitAddTorus ι → ℝ) : Prop := ∃ g, IsWeakGrad f g
-
-open Classical in
-/-- A chosen weak gradient (`0` if none exists). -/
-noncomputable def weakGrad (f : UnitAddTorus ι → ℝ) : UnitAddTorus ι → ι → ℝ :=
-  if h : HasWeakGrad f then h.choose else 0
-
-/-- Squared Euclidean norm `|v|² = ∑ₖ vₖ²`. -/
-def sqNorm (v : ι → ℝ) : ℝ := ∑ k, v k ^ 2
-
 /-- Weak gradients are unique almost everywhere (w.r.t. Haar measure). -/
 theorem weakGrad_ae_unique {f : UnitAddTorus ι → ℝ} {g g' : UnitAddTorus ι → ι → ℝ}
     (hg : IsWeakGrad f g) (hg' : IsWeakGrad f g') : g =ᵐ[volume] g' := by
@@ -68,10 +51,6 @@ theorem weakGrad_ae_unique {f : UnitAddTorus ι → ℝ} {g g' : UnitAddTorus ι
   funext k
   exact hy k
 
-/-- The weighted Sobolev space `H^1(P)` on the torus `𝕋^ι`. -/
-def MemH1 (P : Measure (UnitAddTorus ι)) (f : UnitAddTorus ι → ℝ) : Prop :=
-  HasWeakGrad f ∧ MemLp f 2 P ∧ MemLp (fun x => Real.sqrt (sqNorm (weakGrad f x))) 2 P
-
 /-- The Dirichlet integral `∫ |∇f|² dP`, in `ℝ≥0∞`. -/
 noncomputable def dirichlet (P : Measure (UnitAddTorus ι)) (f : UnitAddTorus ι → ℝ) : ℝ≥0∞ :=
   ∫⁻ x, ENNReal.ofReal (sqNorm (weakGrad f x)) ∂P
@@ -79,17 +58,5 @@ noncomputable def dirichlet (P : Measure (UnitAddTorus ι)) (f : UnitAddTorus ι
 /-! ### Configuration spaces -/
 
 variable {N d : ℕ}
-
-/-- `H^1(P)` on `(𝕋^d)^N`, through the identification with `𝕋^{N × d}`. -/
-def MemH1C (P : Measure (Config N d)) (f : Config N d → ℝ) : Prop :=
-  MemH1 (P.map flat) (f ∘ unflat)
-
-/-- The weak partial gradient `∇_i f (X) ∈ ℝ^d` on `(𝕋^d)^N`: component `k` of `∇_i f`. -/
-noncomputable def weakGradC (f : Config N d → ℝ) (X : Config N d) (i : Fin N) (k : Fin d) : ℝ :=
-  weakGrad (f ∘ unflat) (flat X) (i, k)
-
-/-- `∑ᵢ |∇ᵢ f (X)|²`, the squared full product gradient. -/
-noncomputable def gradSqC (f : Config N d → ℝ) (X : Config N d) : ℝ :=
-  ∑ i, ∑ k, weakGradC f X i k ^ 2
 
 end SharpLSI

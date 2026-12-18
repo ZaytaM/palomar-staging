@@ -7,6 +7,7 @@ constant of mean-field Gibbs measures on the flat torus: `r_N^sym → r_*`, toge
 equilibrium structure and the finite-`N` inequality when `r_* > 0`.
 
 - **Statement to audit:** [Challenge.lean](Challenge.lean) (Mathlib only).
+- **Statement definitions inside the library:** [SharpSymmetricLSI/StatementDefs.lean](SharpSymmetricLSI/StatementDefs.lean).
 - **Proof:** [Solution.lean](Solution.lean), re-exporting
   [SharpSymmetricLSI/Statements/R01_Theorem_1_1.lean](SharpSymmetricLSI/Statements/R01_Theorem_1_1.lean).
 - **Comparator configuration:** [comparator.json](comparator.json).

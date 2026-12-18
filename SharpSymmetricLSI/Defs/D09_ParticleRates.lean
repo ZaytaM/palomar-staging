@@ -1,5 +1,6 @@
 module
 
+public import SharpSymmetricLSI.StatementDefs
 public import SharpSymmetricLSI.Defs.D08_Gibbs
 public import SharpSymmetricLSI.Paper.EntFinite
 
@@ -32,17 +33,6 @@ open scoped ENNReal
 namespace SharpLSI
 
 variable {d : ℕ}
-
-/-- `ℰ_N(f) = ∫ ∑ᵢ |∇ᵢ f|² dP_N` (manuscript (1.8)). -/
-noncomputable def energy (V : Torus d → ℝ) (W : Torus d → Torus d → ℝ) (N : ℕ)
-    (f : Config N d → ℝ) : ℝ≥0∞ :=
-  ∫⁻ X, ENNReal.ofReal (gradSqC f X) ∂gibbs V W N
-
-/-- `r_N^sym` (manuscript (1.8)). -/
-noncomputable def rSym (V : Torus d → ℝ) (W : Torus d → Torus d → ℝ) (N : ℕ) : ℝ≥0∞ :=
-  ⨅ f ∈ {f : Config N d → ℝ | MemH1C (gibbs V W N) f ∧ IsSymmetric f ∧
-      0 < ent (gibbs V W N) (fun X => f X ^ 2)},
-    2 * energy V W N f / ent (gibbs V W N) (fun X => f X ^ 2)
 
 /-- `r_N^all` (manuscript (3.2)): `r_N^sym` without the symmetry condition. -/
 noncomputable def rAll (V : Torus d → ℝ) (W : Torus d → Torus d → ℝ) (N : ℕ) : ℝ≥0∞ :=

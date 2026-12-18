@@ -1,5 +1,6 @@
 module
 
+public import SharpSymmetricLSI.StatementDefs
 public import Mathlib
 
 @[expose] public section
@@ -21,18 +22,9 @@ open scoped ContDiff
 
 namespace SharpLSI
 
-/-- The unit flat torus `𝕋^d = ℝ^d/ℤ^d` (manuscript, Section 1.1). -/
-abbrev Torus (d : ℕ) := UnitAddTorus (Fin d)
-
-/-- Particle configurations `X_N = (x_1, …, x_N) ∈ (𝕋^d)^N` (manuscript (1.1)). -/
-abbrev Config (N d : ℕ) := Fin N → Torus d
-
 /-- The Haar measure on `ℝ/ℤ` (total mass `1`) is a probability measure. -/
 instance : IsProbabilityMeasure (volume : Measure UnitAddCircle) :=
   ⟨UnitAddCircle.measure_univ⟩
-
-/-- The normalized Haar measure `m` on `𝕋^d` (manuscript, Section 1.1). -/
-noncomputable abbrev haar (d : ℕ) : Measure (Torus d) := volume
 
 /-- Sanity check for D1: `m` is a probability measure. -/
 theorem haar_isProbabilityMeasure (d : ℕ) : IsProbabilityMeasure (haar d) := by
@@ -48,9 +40,6 @@ theorem config_volume_isProbabilityMeasure (N d : ℕ) :
 instance standardBorel_blocks (k d : ℕ) : StandardBorelSpace (Fin k → Torus d) := by
   have : StandardBorelSpace (Torus d) := inferInstance
   exact StandardBorelSpace.pi_countable
-
-/-- The periodic lift (covering map) `ℝ^ι → 𝕋^ι`. -/
-def liftT {ι : Type*} (x : ι → ℝ) : UnitAddTorus ι := fun i => (x i : UnitAddCircle)
 
 /-- The flat (Euclidean) distance on `𝕋^ι = ℝ^ι/ℤ^ι`: the minimum over integer shifts of the
 Euclidean norm of the difference of lifts, `√(∑ₖ ‖xₖ - yₖ‖²)` with `‖·‖` on `ℝ/ℤ` the distance
@@ -153,19 +142,8 @@ theorem flatDist_comparison {ι : Type*} [Fintype ι] (x y : UnitAddTorus ι) :
           rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Real.sqrt_mul (Nat.cast_nonneg _),
             Real.sqrt_sq dist_nonneg]
 
-/-- A configuration as a point of the single torus `𝕋^{N × d}`. -/
-def flat {N d : ℕ} (X : Config N d) : UnitAddTorus (Fin N × Fin d) := fun p => X p.1 p.2
-
-/-- Inverse of `flat`. -/
-def unflat {N d : ℕ} (Y : UnitAddTorus (Fin N × Fin d)) : Config N d := fun i k => Y (i, k)
-
 /-- A function on a torus is smooth if its periodic lift is `C^∞`. -/
 def IsSmoothT {ι : Type*} [Fintype ι] (f : UnitAddTorus ι → ℝ) : Prop :=
   ContDiff ℝ ∞ (f ∘ liftT)
-
-/-- Permutation invariance `f ∘ σ = f` for all `σ ∈ S_N`, with `S_N` acting by permuting the
-coordinates (manuscript (1.8)). -/
-def IsSymmetric {N d : ℕ} (f : Config N d → ℝ) : Prop :=
-  ∀ (σ : Equiv.Perm (Fin N)) (X : Config N d), f (X ∘ σ) = f X
 
 end SharpLSI

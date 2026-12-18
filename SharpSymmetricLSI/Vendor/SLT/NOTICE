@@ -49,3 +49,11 @@ Declaration names, namespaces and statements are unchanged. Changes:
 
 No `sorry`, `admit`, `native_decide` or `axiom` declarations; the main theorem depends only on
 `propext`, `Classical.choice`, `Quot.sound`.
+
+Module-system conversion (2026-12-18)
+-------------------------------------
+For this repository every vendored SLT file was converted to Lean's module system
+(`module` header, `public import`, `@[expose] public section`). In
+GaussianPoincare/LevyContinuity.lean the proofs of `integrable_norm_rpow_antitone` and
+`integrable_norm_pow_antitone` were rewritten as direct arguments, because the original
+`convert`-based proofs no longer elaborate inside a module. Statements are unchanged.

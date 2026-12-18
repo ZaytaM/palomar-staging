@@ -1,5 +1,6 @@
 module
 
+public import SharpSymmetricLSI.StatementDefs
 public import SharpSymmetricLSI.Statements.R02_Prop_2_1
 public import SharpSymmetricLSI.Defs.D09_ParticleRates
 public import SharpSymmetricLSI.Paper.Thm11Assembly
@@ -27,13 +28,6 @@ open scoped ENNReal
 namespace SharpLSI
 
 variable {d : ℕ}
-
-/-- The finite-`N` conclusion (1.10) of Theorem 1.1. -/
-def FiniteNConclusion (V : Torus d → ℝ) (W : Torus d → Torus d → ℝ) : Prop :=
-  ∀ r : ℝ, 0 < r → ENNReal.ofReal r < rStar V W →
-    ∃ Nr : ℕ, ∀ N : ℕ, Nr ≤ N → ∀ f : Config N d → ℝ,
-      MemH1C (gibbs V W N) f → IsSymmetric f →
-        ent (gibbs V W N) (fun X => f X ^ 2) ≤ ENNReal.ofReal (2 / r) * energy V W N f
 
 /-- Theorem 1.1, (1.9). -/
 theorem sharp_symmetric_lsi_limit {V : Torus d → ℝ} {W : Torus d → Torus d → ℝ} {KV KW : ℝ}

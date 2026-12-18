@@ -1,5 +1,6 @@
 module
 
+public import SharpSymmetricLSI.StatementDefs
 public import SharpSymmetricLSI.Defs.D02_Hypotheses
 public import SharpSymmetricLSI.Infra.Entropy
 public import SharpSymmetricLSI.Infra.GibbsGeneric
@@ -18,21 +19,6 @@ open MeasureTheory
 namespace SharpLSI
 
 variable {d : ℕ}
-
-/-- The Hamiltonian `H_N` (manuscript (1.1)). -/
-noncomputable def hamiltonian (V : Torus d → ℝ) (W : Torus d → Torus d → ℝ) (N : ℕ)
-    (X : Config N d) : ℝ :=
-  ∑ i, V (X i) + 1 / (2 * (N : ℝ)) * ∑ i, ∑ j, W (X i) (X j)
-
-/-- The partition function `Z_N = ∫ e^{-H_N} dm^{⊗N}`. -/
-noncomputable def partitionFn (V : Torus d → ℝ) (W : Torus d → Torus d → ℝ) (N : ℕ) : ℝ :=
-  ∫ X : Config N d, Real.exp (-hamiltonian V W N X)
-
-/-- The canonical Gibbs measure `P_N` (manuscript (1.1)). -/
-noncomputable def gibbs (V : Torus d → ℝ) (W : Torus d → Torus d → ℝ) (N : ℕ) :
-    Measure (Config N d) :=
-  (volume : Measure (Config N d)).withDensity
-    (fun X => ENNReal.ofReal (Real.exp (-hamiltonian V W N X) / partitionFn V W N))
 
 /-- Sanity lemma for D8: under (1.2), `P_N` is a probability measure. -/
 theorem gibbs_isProbabilityMeasure {V : Torus d → ℝ} {W : Torus d → Torus d → ℝ} {KV KW : ℝ}

@@ -1,5 +1,6 @@
 module
 
+public import SharpSymmetricLSI.StatementDefs
 public import SharpSymmetricLSI.Defs.D07_rStar
 public import SharpSymmetricLSI.Defs.D13_Equilibrium
 public import SharpSymmetricLSI.Paper.Prop21Assembly1
@@ -26,10 +27,6 @@ open MeasureTheory Filter Topology InformationTheory
 namespace SharpLSI
 
 variable {d : ℕ}
-
-/-- `μ` has a strictly positive Lipschitz density `p` w.r.t. Haar measure. -/
-def HasPosLipDensity (μ : ProbabilityMeasure (Torus d)) (p : Torus d → ℝ) : Prop :=
-  (∀ x, 0 < p x) ∧ (∃ L, LipschitzWith L p) ∧ (μ : Measure (Torus d)) = densMeasure p
 
 /-- The conclusion of Proposition 2.1. -/
 def EquilibriumConclusion (V : Torus d → ℝ) (W : Torus d → Torus d → ℝ) : Prop :=

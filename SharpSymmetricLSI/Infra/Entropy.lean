@@ -1,5 +1,6 @@
 module
 
+public import SharpSymmetricLSI.StatementDefs
 public import SharpSymmetricLSI.Infra.WeakGrad
 
 @[expose] public section
@@ -23,13 +24,6 @@ namespace SharpLSI
 section Ent
 
 variable {α : Type*} [MeasurableSpace α]
-
-open Classical in
-/-- `Ent_P(u)` (manuscript (1.3)), in `ℝ≥0∞`. -/
-noncomputable def ent (P : Measure α) (u : α → ℝ) : ℝ≥0∞ :=
-  if Integrable u P then
-    ∫⁻ x, ENNReal.ofReal ((∫ y, u y ∂P) * klFun (u x / ∫ y, u y ∂P)) ∂P
-  else ⊤
 
 /-- Sanity lemma for D3: `ent` agrees with formula (1.3) for nonnegative integrable `u` with
 `u log u` integrable (with `0 log 0 = 0`, automatic from `Real.log 0 = 0`). -/

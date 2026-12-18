@@ -74,11 +74,14 @@ lemma integrable_norm_rpow_antitone
   · simp
   rcases hq.eq_or_lt with (rfl | hq)
   · exact (hp.not_ge hpq).elim
-  revert hint
-  convert fun h ↦ MemLp.mono_exponent h (ENNReal.ofReal_le_ofReal hpq) using 1
-  · rw [← integrable_norm_rpow_iff hf, ENNReal.toReal_ofReal hq.le] <;> simp_all
-  · rw [← integrable_norm_rpow_iff hf, ENNReal.toReal_ofReal hp.le] <;> simp_all
-  · infer_instance
+  have hq' : ENNReal.ofReal q ≠ 0 := by simp [hq]
+  have hp' : ENNReal.ofReal p ≠ 0 := by simp [hp]
+  have h1 : MemLp f (ENNReal.ofReal q) μ := by
+    rw [← integrable_norm_rpow_iff hf hq' ENNReal.ofReal_ne_top, ENNReal.toReal_ofReal hq.le]
+    exact hint
+  have h2 := h1.mono_exponent (ENNReal.ofReal_le_ofReal hpq)
+  rw [← integrable_norm_rpow_iff hf hp' ENNReal.ofReal_ne_top, ENNReal.toReal_ofReal hp.le] at h2
+  exact h2
 
 lemma integrable_norm_pow_antitone
     (μ : Measure α) [IsFiniteMeasure μ]
@@ -86,10 +89,11 @@ lemma integrable_norm_pow_antitone
     {p q : ℕ} (hpq : p ≤ q)
     (hint : Integrable (fun x ↦ ‖f x‖ ^ q) μ) :
     Integrable (fun x ↦ ‖f x‖ ^ p) μ := by
-  revert hint
   replace hpq : (p : ℝ) ≤ q := by simpa
-  convert integrable_norm_rpow_antitone μ hf
-    p.cast_nonneg q.cast_nonneg hpq <;> rw [Real.rpow_natCast]
+  have hint' : Integrable (fun x ↦ ‖f x‖ ^ (q : ℝ)) μ := by
+    simpa only [Real.rpow_natCast] using hint
+  have h := integrable_norm_rpow_antitone μ hf p.cast_nonneg q.cast_nonneg hpq hint'
+  simpa only [Real.rpow_natCast] using h
 
 end ForMathlib
 

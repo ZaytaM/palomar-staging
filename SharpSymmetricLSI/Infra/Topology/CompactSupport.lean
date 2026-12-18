@@ -2,6 +2,33 @@ module
 
 public import SharpSymmetricLSI.Infra.Topology.Gluing
 public import SharpSymmetricLSI.Vendor.TauCeti.AlgebraicTopology.Singular.DirectedUnion
+import all SharpSymmetricLSI.Vendor.TauCeti.Algebra.Homology.HomologicalComplex
+import all SharpSymmetricLSI.Vendor.TauCeti.Algebra.Homology.ShortComplex.Colimit
+import all SharpSymmetricLSI.Vendor.TauCeti.AlgebraicTopology.SimplicialSet.Homology.Coproduct
+import all SharpSymmetricLSI.Vendor.TauCeti.AlgebraicTopology.SimplicialSet.Homology.Excision
+import all SharpSymmetricLSI.Vendor.TauCeti.AlgebraicTopology.SimplicialSet.Homology.Relative
+import all SharpSymmetricLSI.Vendor.TauCeti.AlgebraicTopology.SimplicialSet.Homology.Restrict
+import all SharpSymmetricLSI.Vendor.TauCeti.AlgebraicTopology.SimplicialSet.Restrict
+import all SharpSymmetricLSI.Vendor.TauCeti.AlgebraicTopology.SimplicialSet.TopAdj
+import all SharpSymmetricLSI.Vendor.TauCeti.AlgebraicTopology.Singular.Basic
+import all SharpSymmetricLSI.Vendor.TauCeti.AlgebraicTopology.Singular.DirectedUnion
+import all SharpSymmetricLSI.Vendor.TauCeti.AlgebraicTopology.Singular.Excision
+import all SharpSymmetricLSI.Vendor.TauCeti.AlgebraicTopology.Singular.Subdivision.AffineChain
+import all SharpSymmetricLSI.Vendor.TauCeti.AlgebraicTopology.Singular.Subdivision.Basic
+import all SharpSymmetricLSI.Vendor.TauCeti.AlgebraicTopology.Singular.Subdivision.Homotopy
+import all SharpSymmetricLSI.Vendor.TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Basic
+import all SharpSymmetricLSI.Vendor.TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Chains
+import all SharpSymmetricLSI.Vendor.TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Equiv
+import all SharpSymmetricLSI.Vendor.TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Homotopy
+import all SharpSymmetricLSI.Vendor.TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Relative
+import all SharpSymmetricLSI.Vendor.TauCeti.Analysis.Normed.Affine.Centroid
+import all SharpSymmetricLSI.Vendor.TauCeti.CategoryTheory.Limits.Shapes.Products
+import all SharpSymmetricLSI.Vendor.TauCeti.CategoryTheory.Limits.Shapes.ZeroMorphisms
+import all SharpSymmetricLSI.Vendor.TauCeti.Geometry.Convex.ConvexSpace.Barycenter
+import all SharpSymmetricLSI.Vendor.TauCeti.Geometry.Convex.ConvexSpace.Dist
+import all SharpSymmetricLSI.Vendor.TauCeti.Geometry.Convex.ConvexSpace.Topology
+import all SharpSymmetricLSI.Vendor.TauCeti.Topology.Category.TopCat.Subspace
+import all SharpSymmetricLSI.Vendor.TauCeti.Topology.Category.TopPair
 
 @[expose] public section
 

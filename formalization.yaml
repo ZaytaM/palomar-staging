@@ -107,9 +107,13 @@ fidelity:
     periodic lift, with a chosen representative. Entropy, dissipation and the rates are
     extended-nonnegative-real valued with the conventions stated in the Challenge module.
     Symmetry is pointwise permutation invariance of the chosen representative. The Lean
-    sources were converted mechanically to Lean's module system for this repository; the
-    earlier Comparator and Nanoda acceptance (run sym-main-2, 9 October 2026) was of the
-    pre-conversion sources at the same Lean and Mathlib revisions.
+    sources were converted to Lean's module system for this repository, and the definitions
+    entering the statement were moved, unchanged, into the single module
+    SharpSymmetricLSI/StatementDefs.lean. A few proofs were adjusted for the module system
+    (see the NOTICE under SharpSymmetricLSI/Vendor/SLT and the private imports in
+    SharpSymmetricLSI/Infra/Topology). The earlier Comparator and Nanoda acceptance (run
+    sym-main-2, 9 October 2026) was of the pre-conversion sources at the same Lean and
+    Mathlib revisions.
 
 review:
   status: "TODO(authors): state who has reviewed the Lean statements against the manuscript."
