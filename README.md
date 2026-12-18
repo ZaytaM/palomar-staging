@@ -6,6 +6,9 @@ Lean 4 formalization of the sharp large-`N` limit of the symmetric logarithmic S
 constant of mean-field Gibbs measures on the flat torus: `r_N^sym → r_*`, together with the
 equilibrium structure and the finite-`N` inequality when `r_* > 0`.
 
+The result is Theorem 1.1 of the authors' manuscript *Mean-field limit of the log Sobolev
+constant* (in revision; arXiv version to follow).
+
 - **Statement to audit:** [Challenge.lean](Challenge.lean) (Mathlib only).
 - **Statement definitions inside the library:** [SharpSymmetricLSI/StatementDefs.lean](SharpSymmetricLSI/StatementDefs.lean).
 - **Proof:** [Solution.lean](Solution.lean), re-exporting

@@ -9,8 +9,9 @@ public import Mathlib
 
 This is the statement surface of Theorem 1.1 of
 
-  M. G. Delgadino, R. Gvalani, M. Rosenzweig, working manuscript on sharp mean-field
-  logarithmic Sobolev rates (in revision; equation numbers refer to that manuscript).
+  M. G. Delgadino, R. Gvalani, M. Rosenzweig,
+  *Mean-field limit of the log Sobolev constant* (manuscript in revision; arXiv version to
+  follow; equation numbers refer to that manuscript).
 
 Setting. `𝕋^d = ℝ^d/ℤ^d` with normalized Haar measure `m`; a confining potential
 `V : 𝕋^d → ℝ` and a symmetric interaction `W : 𝕋^d × 𝕋^d → ℝ`, both continuous and semiconvex

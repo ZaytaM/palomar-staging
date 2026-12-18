@@ -1,6 +1,4 @@
 # Palomar / formalization.yaml v0.4 metadata.
-# Lines marked TODO(authors) are facts only the authors can state; they must be
-# resolved before submission.
 version: "v0.4"
 
 project:
@@ -23,7 +21,7 @@ project:
     - "Matias G. Delgadino"
     - "Rishabh Gvalani"
     - "Matthew Rosenzweig"
-  license: "Apache-2.0"   # TODO(authors): confirm the licence choice for this repository.
+  license: "Apache-2.0"
   responsible_maintainers:
     - "Matias G. Delgadino"
     - "Rishabh Gvalani"
@@ -39,7 +37,7 @@ classification:
     - "39B62"
 
 sources:
-  - title: "Working manuscript on sharp mean-field logarithmic Sobolev rates (in revision, not yet public)"   # TODO(authors): exact title and a stable reference once available.
+  - title: "Mean-field limit of the log Sobolev constant"
     authors:
       - "Matias G. Delgadino"
       - "Rishabh Gvalani"
@@ -48,7 +46,8 @@ sources:
     relationship: "other"
     note: >
       The result and its proof are due to the authors. The Lean development follows the
-      authors' working manuscript; equation and statement numbers in the Lean documentation
+      authors' manuscript, which is in revision; an arXiv version is to follow and no public
+      reference exists yet. Equation and statement numbers in the Lean documentation
       (Theorem 1.1, (1.2), (1.5)-(1.10), Propositions 2.1-2.3, ...) refer to it.
   - title: "lean-stat-learning-theory"
     authors:
@@ -93,11 +92,18 @@ status:
 
 automation:
   methods:
-    - method: "agent"   # TODO(authors): confirm, and name the models and framework used.
+    - method: "agent"
+      framework: "OpenAI Codex"
+    - method: "agent"
+      framework: "Claude Code"
+    - method: "manual"
   notes: >
-    TODO(authors): describe the role of AI systems in producing the Lean proofs and the role
-    of the human authors. The conversion of the source files to Lean's module system and the
-    Challenge/Solution packaging for this repository were done with an AI coding agent.
+    The Lean proofs were produced by AI coding agents (OpenAI Codex with GPT models and
+    Claude Code with Anthropic Claude models) together with manual work by the authors.
+    The mathematics is due to the authors, who also reviewed the Lean statements and
+    definitions against the manuscript. The conversion of the sources to Lean's module
+    system and the Challenge/Solution packaging for this repository were done with Claude
+    Code.
 
 fidelity:
   divergences: >
@@ -116,10 +122,15 @@ fidelity:
     Mathlib revisions.
 
 review:
-  status: "TODO(authors): state who has reviewed the Lean statements against the manuscript."
+  status: "Statements and definitions reviewed by the authors against the manuscript; proofs machine-checked."
+  reviewers:
+    - "Matias G. Delgadino"
+    - "Rishabh Gvalani"
+    - "Matthew Rosenzweig"
   notes: >
-    Author acceptance and manuscript fidelity are separate from successful Lean checking.
-    The manuscript is being revised by the authors.
+    The authors checked the Lean statements of Theorem 1.1 and the definitions entering them
+    against the manuscript. The proofs were not reviewed line by line; they are checked by
+    Lean. The manuscript is being revised by the authors.
 
 alignment:
   namespace: "SharpLSI"
